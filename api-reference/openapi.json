@@ -3985,6 +3985,7 @@
             "properties": {
               "SubscribeApi": {
                 "type": "array",
+                "description": "API subscription payments in production use Ethereum or Polygon.",
                 "minItems": 2,
                 "maxItems": 2,
                 "items": {
