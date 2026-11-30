@@ -265,6 +265,7 @@
     }
     if (schema.type === 'object') {
       const object = Object.assign(Object.create(null), isObject(value) ? value : {})
+      if (schema.properties.coin) area.dataset.requestBodyCoin = object.coin ?? ''
       const optional = element('details', host.dataset.requestBodyDisclosure ?? 'request-fields-optional')
       const summary = element('summary', '', 'Optional fields')
       if (host.dataset.requestBodyDisclosureIcon) {
@@ -281,6 +282,7 @@
         return renderField(schema.properties[key], key, object[key], (next, batchChange) => {
           if (next === undefined) delete object[key]
           else object[key] = next
+          if (key === 'coin') area.dataset.requestBodyCoin = next ?? ''
           if (batchNameSlot && key === 'save_batch') {
             if (next !== true) delete object.batch_name
             drawBatchName()
@@ -432,6 +434,7 @@
       : inputHints[name] ?? (schema.type === 'integer' ? 'Enter a whole number' : 'Enter text')
     if (schema.type === 'integer' || name === 'nonce') input.inputMode = 'numeric'
     if (name === 'amount' || name.endsWith('fee')) input.inputMode = 'decimal'
+    if (name === 'address' || name === 'to_address') input.setAttribute('data-request-body-address', '')
     input.value = value instanceof JsonNumber ? value.text : typeof value === 'string' ? value : ''
     input.addEventListener('input', event => {
       event.stopPropagation()
