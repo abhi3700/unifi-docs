@@ -43,13 +43,14 @@
     </style>
     <script>
       const root = document.documentElement
-      if (new URLSearchParams(location.search).get('embed') === 'playground') {
-        root.dataset.playgroundEmbed = ''
+      const playgroundEmbed = new URLSearchParams(location.search).get('embed') === 'playground'
+      if (playgroundEmbed) root.dataset.playgroundEmbed = ''
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      if (!playgroundEmbed) {
+        try {
+          root.dataset.theme = localStorage.getItem('unifi-docs-theme') || root.dataset.theme
+        } catch {}
       }
-      try {
-        const preference = localStorage.getItem('unifi-docs-theme')
-        root.dataset.theme = preference || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-      } catch {}
 
       root.dataset.docsLoading = ''
       globalThis.docsStylesReady = new Promise((resolve) => {
