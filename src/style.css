@@ -555,7 +555,7 @@ body:has(dialog[open]) { overflow: hidden; }
 #search-results a small { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--muted); font-size: 12px; }
 .search-hints { display: flex; gap: 12px; border-top: 1px solid var(--line); padding: 9px 12px; color: var(--muted); font-size: 11px; }
 [data-docs-keyboard="page"] body {
-  padding-block: var(--docs-field-space-before, 0px) var(--docs-field-space-after, 0px);
+  padding-block-end: var(--docs-field-space-after, 0px);
 }
 [data-docs-keyboard="search"] .search-dialog[open] {
   inset: auto 0 var(--docs-keyboard-inset) 0;
