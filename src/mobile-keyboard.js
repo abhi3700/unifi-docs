@@ -22,7 +22,6 @@ export function initMobileKeyboard() {
   let settleTimer
 
   function clearSpace() {
-    root.style.removeProperty('--docs-field-space-before')
     root.style.removeProperty('--docs-field-space-after')
   }
 
@@ -38,19 +37,17 @@ export function initMobileKeyboard() {
   function positionPageField(field, keyboardTop) {
     const page = document.scrollingElement
     if (!page) return
-    const delta = field.getBoundingClientRect().bottom - (keyboardTop - fieldGap)
-    if (Math.abs(delta) < 1) return
+    const { bottom, height } = field.getBoundingClientRect()
+    const delta = bottom - (keyboardTop - fieldGap)
+    // Leave visible fields in place. For oversized editors, let the browser follow the caret.
+    if (delta < 1 || height > viewport.height - fieldGap) return
     const next = page.scrollTop + delta
     const max = page.scrollHeight - page.clientHeight
-    // Give the first or last field room to reach the keyboard edge.
-    if (next < 0) {
-      const padding = parseFloat(getComputedStyle(document.body).paddingTop)
-      root.style.setProperty('--docs-field-space-before', `${padding - next}px`)
-    } else if (next > max) {
+    if (next > max) {
       const padding = parseFloat(getComputedStyle(document.body).paddingBottom)
       root.style.setProperty('--docs-field-space-after', `${padding + Math.ceil(next - max)}px`)
     }
-    page.scrollTo({ top: Math.max(0, next), behavior: 'instant' })
+    page.scrollTo({ top: next, behavior: 'instant' })
   }
 
   function update() {
