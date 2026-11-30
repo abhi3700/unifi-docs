@@ -21,6 +21,7 @@
     batch: 'Payment', batch_contact_ids: 'Contact ID', coins: 'Coin', contact_ids: 'Contact ID',
     contacts: 'Contact', items: 'Payment', scheds: 'Schedule', updates: 'Contact update',
   }
+  const textEditorLabels = new Map([['name', 'Contact name'], ['batch_name', 'Batch name'], ['Custom', 'Custom memo']])
   const inputHints = {
     address: '0x… (40 hex digits)', to_address: '0x… (40 hex digits)',
     amount: 'e.g. 10.25', est_fee: 'e.g. 0.12', tot_est_fee: 'e.g. 0.18',
@@ -442,6 +443,8 @@
       write(schema.type === 'integer' && integer.test(text) ? new JsonNumber(text) : text)
     })
     const frame = element('div', 'request-fields-input-frame')
+    const editLabel = textEditorLabels.get(name)
+    if (editLabel) frame.dataset.playgroundTyped = editLabel
     frame.append(input)
     return frame
   }
@@ -458,11 +461,12 @@
     if (schema.description) heading.append(fieldHelp(label, schema.description, host))
     field.append(heading)
     const toggleClass = host.dataset.requestBodyToggle
-    if (toggleClass && required && schema.type === 'boolean' &&
-      (name === 'is_recurring' || (paymentIcons.has(host) && name === 'save_batch'))) {
+    const booleanSwitch = toggleClass && schema.type === 'boolean'
+    if (booleanSwitch && required) {
       heading.classList.add(toggleClass + '-row')
-      heading.append(toggleSwitch(toggleClass, label, value === true, write))
-      if (value === undefined) write(false)
+      const initial = value ?? schema.default ?? false
+      heading.append(toggleSwitch(toggleClass, label, initial === true, write))
+      if (value === undefined) write(initial)
       return field
     }
     const content = element('div', 'request-fields-group')
@@ -471,6 +475,7 @@
     const scheduling = name === 'sched' || paymentCount !== undefined
     function initialValue() {
       if (paymentCount !== undefined) return Array.from({ length: paymentCount }, blankSchedule)
+      if (booleanSwitch) return schema.default ?? false
       return name === 'sched' ? blankSchedule() : blankValue(schema) ?? ''
     }
     if (optionalToggle) {
@@ -495,7 +500,7 @@
       error.setAttribute('aria-live', 'polite')
       field.append(error)
     }
-    const choice = schema.enum || schema.type === 'boolean'
+    const choice = schema.enum || (schema.type === 'boolean' && !booleanSwitch)
     function draw() {
       content.replaceChildren()
       if (optionalToggle && value == null) return
@@ -534,9 +539,13 @@
         value = next
         write(next, batchChange)
       }
-      content.append(paymentCount === undefined
-        ? renderValue(schema, value, writeValue, name, label, required, host, paymentIndex)
-        : renderBulkSchedules(schema.items, value, writeValue, host, paymentCount))
+      if (booleanSwitch) {
+        content.append(toggleSwitch(toggleClass, label, value === true, writeValue))
+      } else {
+        content.append(paymentCount === undefined
+          ? renderValue(schema, value, writeValue, name, label, required, host, paymentIndex)
+          : renderBulkSchedules(schema.items, value, writeValue, host, paymentCount))
+      }
       const input = inputId && content.querySelector('input')
       if (input) input.id = inputId
       if (schema.nullable && !required && !choice && !optionalToggle && !scheduling) {
