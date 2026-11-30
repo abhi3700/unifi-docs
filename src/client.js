@@ -47,7 +47,9 @@ function setPlaygroundLink(link) {
 
 const systemTheme = matchMedia('(prefers-color-scheme: dark)')
 const themeButtons = document.querySelectorAll('[data-theme-toggle]')
-const currentTheme = () => root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light')
+const deviceTheme = () => systemTheme.matches ? 'dark' : 'light'
+const currentTheme = () => root.dataset.theme ?? deviceTheme()
+if (playgroundEmbed) root.dataset.theme = deviceTheme()
 
 function updateThemeLabels() {
   const label = currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
@@ -63,9 +65,11 @@ function toggleTheme() {
   if (visualizeDiagrams) void visualizeDiagrams()
 }
 themeButtons.forEach((button) => button.addEventListener('click', toggleTheme))
-systemTheme.addEventListener('change', (event) => {
-  try { if (localStorage.getItem('unifi-docs-theme')) return } catch {}
-  root.dataset.theme = event.matches ? 'dark' : 'light'
+systemTheme.addEventListener('change', () => {
+  if (!playgroundEmbed) {
+    try { if (localStorage.getItem('unifi-docs-theme')) return } catch {}
+  }
+  root.dataset.theme = deviceTheme()
   updateThemeLabels()
   if (visualizeDiagrams) void visualizeDiagrams()
 })
