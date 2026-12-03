@@ -4136,6 +4136,14 @@
           "status": {
             "$ref": "#/components/schemas/ReceiptStatus"
           },
+          "failure_reason": {
+            "type": "string",
+            "description": "Reason recorded for a failed payment, such as Invalid signature. Omitted when unavailable."
+          },
+          "reorg_retryable": {
+            "type": "boolean",
+            "description": "True for direct retries after UniFi proves through finalized chain data that the original transaction cannot transfer funds. Omitted otherwise."
+          },
           "start_ts_us": {
             "type": "integer",
             "format": "int64",
@@ -4144,7 +4152,7 @@
           "end_ts_us": {
             "type": "integer",
             "format": "int64",
-            "description": "Confirmation time in microseconds, or zero before confirmation."
+            "description": "Confirmation or pre-submission failure time in microseconds, or zero while processing."
           }
         }
       },
