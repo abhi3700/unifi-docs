@@ -54,13 +54,62 @@ The network charges gas when an onchain token approval is required.
 
 - **Unio:** If your wallet is short of native gas, UniFi can fund an eligible approval that Unio
   signs on your device. The approval cost is included in the updated payment fee.
-- **MetaMask:** Keep enough of the network's native token in your wallet to cover the approval.
+- **MetaMask:** Pay the approval gas in the network's native token, or continue with Unio from
+  the payment review when the balance is too low.
 
 After the approval is confirmed, you sign the payment authorization and submit the payment. Later
 payments can skip the approval step while the existing allowance remains sufficient.
 
 Email-based custodial wallets and AWS KMS wallets use a managed authorization flow, so you do not
 need to fund a separate native-token approval from a connected wallet.
+
+### Continue a MetaMask payment with Unio
+
+In a desktop browser or desktop PWA, open **Review payment** and choose **Approve & Pay**. If
+MetaMask needs gas for the approval, choose **Continue with Unio**. To stay with MetaMask, add
+the network's gas token to your wallet, then choose **Retry in MetaMask**.
+
+<Steps>
+    <Step title="Set up or unlock Unio">
+        If Unio already holds the paying account, sign in and unlock it if prompted. If Unio
+        is new to this browser, create a wallet password. If Unio holds a different account,
+        back it up first, confirm **Replace local wallet**, then verify your existing Unio
+        password or create a new one.
+    </Step>
+    <Step title="Import the account that started the payment">
+        If Unio asks for an import, use the selected MetaMask account's private key or recovery
+        phrase. Unio verifies that it matches the paying address before saving the account. It
+        replaces any previous local vault only after a successful match. See
+        [MetaMask's private-key export guide](https://support.metamask.com/configure/accounts/how-to-export-an-accounts-private-key/).
+    </Step>
+    <Step title="Confirm the saved payment">
+        Unio reopens **Review payment** with the saved payment details and approval setting.
+        Check the refreshed balance and fee, then confirm. For an eligible approval,
+        UniFi funds gas after verifying the signed approval. The approval cost is included in
+        the payment fee.
+    </Step>
+</Steps>
+
+<Warning>
+    Enter your recovery phrase or private key only in Unio's local import screen. Replacing a
+    local wallet removes its encrypted vault and biometric unlock data from this browser. Funds
+    stay at the original address, so keep a backup you can use to recover that wallet.
+</Warning>
+
+### Read approval events on a block explorer
+
+Open **Blockchain Reference** on the [Pay Receipt](/webapp/pay_receipt) to see the payment
+transaction. The initial `approve()` call has its own transaction. In **Exact** mode, it sets a
+finite Permit2 allowance that includes the $10 buffer shown in the approval details.
+
+In one Sepolia USDC example, the initial `approve()` set an allowance of `12.000019` USDC. The
+payment used two `transferFrom()` calls. The token emitted an `Approval` event with the remaining
+allowance and a `Transfer` event for each call.
+
+| Transfer | Amount | Permit2 allowance after the transfer |
+| --- | --- | --- |
+| Recipient | `2` USDC | `10.000019` USDC |
+| Fee | `0.000026` USDC | `9.999993` USDC |
 
 ## Result
 
