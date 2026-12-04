@@ -4126,6 +4126,10 @@
           "act_fee": {
             "type": "string"
           },
+          "refund_eligible": {
+            "type": "string",
+            "description": "Refund attributable to a finalized self-custodial payment in its fee coin. A batch reports its total refund on its fee receipt only. This is a receipt amount, independent of the remaining wallet refund balance."
+          },
           "tx_hash": {
             "type": "string"
           },
