@@ -4130,6 +4130,10 @@
             "type": "string",
             "description": "Refund attributable to a finalized self-custodial payment in its fee coin. A batch reports its total refund on its fee receipt only. This is a receipt amount, independent of the remaining wallet refund balance."
           },
+          "batch_approval_fee": {
+            "type": "string",
+            "description": "Settled sponsored approvals for a self-custodial batch, denominated in its fee coin and reported only on the batch fee receipt."
+          },
           "tx_hash": {
             "type": "string"
           },
@@ -4679,6 +4683,14 @@
         "properties": {
           "payload": {
             "$ref": "#/components/schemas/SelfCustodialBulkPaymentPayload"
+          },
+          "sponsored_approval_tx_hashes": {
+            "type": "array",
+            "description": "Prepared approval transaction hashes whose UniFi funding is included in the signed fee.",
+            "items": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            }
           },
           "scheds": {
             "type": "array",
