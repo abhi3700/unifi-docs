@@ -86,6 +86,20 @@ The challenge endpoints do not require an existing bearer credential.
     phrase or private key only in Unio's local import screen. UniFi servers never receive either.
 </Warning>
 
+### Switch between MetaMask accounts
+
+On desktop web and PWA, you can connect multiple MetaMask accounts to UniFi. UniFi uses one
+account at a time for sign-in and payments.
+
+1. Open the **Wallet** menu and select **Switch wallet**.
+2. In the **MetaMask** row, select **Switch account**. The list shows the addresses MetaMask
+   currently shares with UniFi and marks the signed-in address as **Current**.
+3. Choose an address and confirm the sign-in signature in MetaMask. UniFi returns to **Home**
+   with the selected account. If you cancel, your current UniFi session stays active.
+
+If an address is missing, select **Connect another account** and approve access in MetaMask.
+Choose the address when the list refreshes.
+
 ## Session exit
 
 Email accounts log out; connected-wallet accounts disconnect. Protected pages reuse the shared
