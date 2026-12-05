@@ -140,7 +140,7 @@ export function Footer() {
     <a className="footer-brand" href="/"><img src="/logo/unifi-2.0-favicon.svg" width="22" height="22" alt="" /><span>UniFi Docs</span></a>
     <div>
       {Object.entries(footerLinks).map(([name, href]) =>
-        <a key={name} href={href}>{({ website: 'Website', linkedin: 'LinkedIn', x: 'X', github: 'GitHub' })[name]}</a>)}
+        <a key={name} href={href}>{({ website: 'Website', linkedin: 'LinkedIn', x: 'X', telegram: 'Telegram', github: 'GitHub' })[name]}</a>)}
     </div>
   </footer>
 }
