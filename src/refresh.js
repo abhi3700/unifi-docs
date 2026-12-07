@@ -1,5 +1,6 @@
 const threshold = 104
 const dragSlop = 8
+const spinnerPreviewMs = 240
 
 function canStart(target) {
   if (!(target instanceof Element) || target.closest('input, textarea, select, [contenteditable], [role="textbox"]') ||
@@ -19,9 +20,10 @@ function canStart(target) {
 export function initRefresh() {
   const indicator = document.querySelector('[data-pull-refresh]')
   const button = document.querySelector('[data-page-refresh]')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   document.documentElement.dataset.docsRefresh = ''
   let gesture
-  let refreshing = false
+  let pendingRefresh
 
   function reset() {
     gesture = undefined
@@ -30,8 +32,9 @@ export function initRefresh() {
   }
 
   function reload(fromDrawer) {
-    if (refreshing) return
-    refreshing = true
+    if (pendingRefresh) return
+    const request = { href: location.href }
+    pendingRefresh = request
     if (fromDrawer) {
       reset()
       button.setAttribute('aria-busy', 'true')
@@ -41,24 +44,29 @@ export function initRefresh() {
       indicator.style.setProperty('--pull-progress', 1)
     }
 
-    const href = location.href
-    // Give the browser a paint with the spinner before starting navigation.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!refreshing) return
-      if (location.href === href) location.reload()
+    function reloadPage() {
+      if (pendingRefresh !== request) return
+      if (location.href === request.href) location.reload()
       else clearRefresh()
+    }
+
+    // Let the pull spinner turn after its first paint, before iOS starts navigation.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (pendingRefresh !== request) return
+      if (fromDrawer || reducedMotion.matches) reloadPage()
+      else window.setTimeout(reloadPage, spinnerPreviewMs)
     }))
   }
 
   function clearRefresh() {
-    refreshing = false
+    pendingRefresh = undefined
     button.removeAttribute('aria-busy')
     reset()
   }
 
   button.addEventListener('click', () => reload(true))
   document.addEventListener('touchstart', (event) => {
-    if (refreshing) return
+    if (pendingRefresh) return
     reset()
     if (event.touches.length !== 1 || !canStart(event.target)) return
     const { identifier, clientX, clientY } = event.touches[0]
