@@ -80,6 +80,7 @@ function Site({ page }) {
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
     <Header activeSection={current.section} />
+    <div className="pull-refresh" data-pull-refresh="" aria-hidden="true"><Icon name="refresh" size={20} /></div>
     <div className="site-layout shell">
       <aside className="desktop-sidebar"><Sidebar page={current} /></aside>
       <main id="content" className={isHome ? 'home-content' : 'main-content'}>

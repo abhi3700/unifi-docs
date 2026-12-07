@@ -1,5 +1,6 @@
 import { initApiTry } from './api-try.js'
 import { initMobileKeyboard } from './mobile-keyboard.js'
+import { initRefresh } from './refresh.js'
 import './request-body-fields.js'
 
 await globalThis.docsStylesReady
@@ -7,6 +8,7 @@ initMobileKeyboard()
 
 const root = document.documentElement
 const playgroundEmbed = root.hasAttribute('data-playground-embed')
+if (!playgroundEmbed) initRefresh()
 if (playgroundEmbed) {
   document.querySelectorAll('.api-try, .site-header, .desktop-sidebar, .breadcrumb, .site-footer')
     .forEach((element) => element.remove())

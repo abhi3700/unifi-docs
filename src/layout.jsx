@@ -97,7 +97,10 @@ export function Dialogs({ page }) {
       <div className="drawer-top">
         <div className="drawer-header">
           <strong id="mobile-menu-title">Documentation</strong>
-          <button className="icon-button" type="button" data-dialog-close="" aria-label="Close navigation"><Icon name="close" size={21} /></button>
+          <div className="drawer-actions">
+            <button className="icon-button" type="button" data-page-refresh="" aria-label="Refresh page" title="Refresh page"><Icon name="refresh" size={20} /></button>
+            <button className="icon-button" type="button" data-dialog-close="" aria-label="Close navigation" autoFocus><Icon name="close" size={21} /></button>
+          </div>
         </div>
         <nav className="drawer-sections" aria-label="Documentation sections">
           {sections.map((section) => <a href={section.path} key={section.label} aria-current={section.label === page.section ? 'true' : undefined}><Icon name={section.icon} size={15} /> {section.label}</a>)}
