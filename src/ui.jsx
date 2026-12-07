@@ -2,7 +2,7 @@ import { Children, useId } from 'react'
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bot, Braces, Check, ChevronDown, ChevronRight,
   CircleAlert, CodeXml, Copy, CreditCard, FileCode2, GitBranch, Globe2, Info, Layers3, Link2,
-  List, LockKeyhole, Mail, Maximize2, Menu, Minus, Monitor, Moon, Plus, Search, Send, ShieldCheck, Smartphone, Sparkles,
+  List, LockKeyhole, Mail, Maximize2, Menu, Minus, Monitor, Moon, Plus, RotateCw, Search, Send, ShieldCheck, Smartphone, Sparkles,
   Sun, Terminal, TriangleAlert, Wallet, WrapText, X, Zap,
 } from 'lucide-react'
 
@@ -32,7 +32,7 @@ const icons = {
   monitor: Monitor, moon: Moon, search: Search, shield: ShieldCheck, sparkles: Sparkles, sun: Sun,
   terminal: Terminal, warning: TriangleAlert, note: CircleAlert, close: X, zap: Zap, lock: LockKeyhole,
   download: ArrowDownToLine, expand: Maximize2, file: FileCode2, minus: Minus, phone: Smartphone, plus: Plus, wrap: WrapText,
-  mail: Mail, send: Send, wallet: Wallet, metamask: MetaMaskIcon,
+  mail: Mail, send: Send, wallet: Wallet, metamask: MetaMaskIcon, refresh: RotateCw,
 }
 
 export function Icon({ name, size = 18, ...props }) {
