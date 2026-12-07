@@ -83,6 +83,13 @@ function Frame({ caption, children }) {
   return <figure className="frame">{children}{caption && <figcaption>{caption}</figcaption>}</figure>
 }
 
+function ThemeImage({ src, darkSrc, className = '', ...props }) {
+  return <>
+    <img loading="lazy" decoding="async" {...props} src={src} className={`theme-image-light ${className}`} />
+    <img loading="lazy" decoding="async" {...props} src={darkSrc} className={`theme-image-dark ${className}`} />
+  </>
+}
+
 function Accordion({ title, children }) {
   return <details className="accordion"><summary>{title}<Icon name="down" size={16} /></summary><div>{children}</div></details>
 }
@@ -147,7 +154,7 @@ function titleLink(Tag) {
 }
 
 export const mdxComponents = {
-  Card, Columns, CardGroup: Columns, Steps, Step, Frame, Accordion, AccordionGroup: 'div', Tabs, Tab,
+  Card, Columns, CardGroup: Columns, Steps, Step, Frame, ThemeImage, Accordion, AccordionGroup: 'div', Tabs, Tab,
   Tip: (props) => <Callout type="Tip" {...props} />,
   Note: (props) => <Callout type="Note" {...props} />,
   Info: (props) => <Callout type="Info" {...props} />,

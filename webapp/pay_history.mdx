@@ -8,9 +8,10 @@ History is the authenticated **Activity** destination. It presents recent paymen
 cards and loads older activity as you scroll.
 
 <Frame caption="History lists recent payments and provides direct access to search and filters.">
-    <img
+    <ThemeImage
         className="w-full h-auto"
         src="/images/web-app/history.webp"
+        darkSrc="/images/web-app/history-dark.webp"
         alt="UniFi payment history showing recent USDT payments and the Activity navigation item"
     />
 </Frame>
@@ -19,9 +20,10 @@ Each card identifies the stablecoin, network, amount, payment date, status, and 
 address. Select a card to inspect the complete receipt.
 
 <Frame caption="Open the filter panel to narrow payment history by asset, network, or both.">
-    <img
+    <ThemeImage
         className="w-full h-auto"
         src="/images/web-app/history_filter.webp"
+        darkSrc="/images/web-app/history_filter-dark.webp"
         alt="UniFi payment history with the asset and network filter panel open"
     />
 </Frame>
@@ -41,16 +43,18 @@ loaded results do not contain a match.
 
 <Columns cols={2}>
     <Frame caption="Search accepts payment details or a receipt reference.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/history_search.webp"
+            darkSrc="/images/web-app/history_search-dark.webp"
             alt="UniFi payment-history search panel and its supported search fields"
         />
     </Frame>
     <Frame caption="Matching payments update as the search term changes.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/history_search_output.webp"
+            darkSrc="/images/web-app/history_search_output-dark.webp"
             alt="UniFi payment-history search results for USDT"
         />
     </Frame>
@@ -73,25 +77,28 @@ Leaving a category set to **All** keeps that part of the history unrestricted.
 
 <Columns cols={2}>
     <Frame caption="Filter by one stablecoin across its available networks.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/history_filter_by_asset.webp"
+            darkSrc="/images/web-app/history_filter_by_asset-dark.webp"
             alt="UniFi history filtered to USDT payments"
         />
     </Frame>
     <Frame caption="Filter by one network across its available stablecoins.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/history_filter_by_chain.webp"
+            darkSrc="/images/web-app/history_filter_by_chain-dark.webp"
             alt="UniFi history filter with Polygon selected"
         />
     </Frame>
 </Columns>
 
 <Frame caption="Combine an asset and network for the narrowest result set.">
-    <img
+    <ThemeImage
         className="w-full h-auto"
         src="/images/web-app/history_filter_by_asset_network.webp"
+        darkSrc="/images/web-app/history_filter_by_asset_network-dark.webp"
         alt="UniFi history filtered by USDT and Ethereum with no matching payments"
     />
 </Frame>
@@ -110,9 +117,10 @@ Selecting a payment card opens its receipt without losing your place in History.
 - the payment date and share action.
 
 <Frame caption="Open a payment to inspect its finality and blockchain references.">
-    <img
+    <ThemeImage
         className="w-full h-auto"
         src="/images/web-app/history_receipt_details.webp"
+        darkSrc="/images/web-app/history_receipt_details-dark.webp"
         alt="Finalized UniFi payment receipt opened from payment history"
     />
 </Frame>
