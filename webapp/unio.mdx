@@ -66,6 +66,23 @@ Use Unio to sign in and pay in the UniFi web app, installed PWA, or native app.
   </Step>
 </Steps>
 
+### Switch Unio wallets
+
+Open the wallet menu and choose **Switch wallet**. On the current Unio row, select **Switch account**.
+
+- Select **Add wallet** to create a wallet or import a file, private key, or recovery phrase.
+  **Import from file** accepts a Unio recovery backup or an unencrypted EVM private key file up to
+  1 MB. When you create a wallet or import a file for an unsaved wallet, check the previewed address
+  and enter your current Unio wallet's password to protect the new wallet's separate vault. Pasting
+  a key or phrase asks you to set a password. Recovery phrases use `m/44'/60'/0'/0/0`. If you create
+  a wallet, save its recovery backup when prompted.
+- To switch, choose a saved address and verify that wallet's existing password. If an import matches
+  another wallet saved on this device, Unio opens the same verification step. UniFi opens Home with
+  the selected wallet. Your other wallets stay available in the list.
+
+Each wallet is encrypted and stored locally in this browser profile or native app. Keep a recovery
+backup for every wallet. If Agentic Mode is running in the native app, stop it before switching.
+
 ### Pay with Unio
 
 Unlock Unio, choose **Pay**, and review and authorize the payment on your device. See
