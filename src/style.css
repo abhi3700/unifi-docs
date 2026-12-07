@@ -253,6 +253,8 @@ a.doc-card:hover { border-color: var(--accent); }
 .frame { margin: 20px 0; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--soft); }
 .frame img, .prose img { max-width: 100%; height: auto; border-radius: 7px; }
 .frame img { max-height: 700px; width: auto; margin: 0 auto; object-fit: contain; }
+.theme-image-light, [data-theme="dark"] .theme-image-dark { display: block; }
+.theme-image-dark, [data-theme="dark"] .theme-image-light { display: none; }
 .frame figcaption { padding: 8px 7px 0; text-align: center; color: var(--muted); font-size: 12px; }
 .accordion { margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; }
 .accordion > summary { display: flex; gap: 14px; justify-content: space-between; align-items: center; padding: 9px 12px; color: var(--text); font-weight: 610; cursor: pointer; }

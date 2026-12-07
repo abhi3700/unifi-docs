@@ -8,15 +8,12 @@ Home is the public entry point at `/app`. It introduces the payment wallet and k
 actions above the network and stablecoin selectors.
 
 <Frame caption="The signed-out UniFi home page and its primary actions.">
-    <div
-        style={{ width: "100%", aspectRatio: "1440 / 530", overflow: "hidden" }}
-    >
-        <img
-            className="w-full h-auto"
-            src="/images/web-app/home_signedout.webp"
-            alt="UniFi home screen with Pay, Scan, Receive, and Deposit actions"
-        />
-    </div>
+    <ThemeImage
+        className="w-full h-auto"
+        src="/images/web-app/home_signedout.webp"
+        darkSrc="/images/web-app/home_signedout-dark.webp"
+        alt="UniFi home screen with Pay, Scan, Receive, and Deposit actions"
+    />
 </Frame>
 
 ## Quick actions
@@ -40,16 +37,18 @@ receives an explicit `(coin, chain)` pair.
 
 <Columns cols={2}>
     <Frame caption="After selecting a stablecoin, choose its network.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/home_select_asset.webp"
+            darkSrc="/images/web-app/home_select_asset-dark.webp"
             alt="UniFi network picker with USDT selected"
         />
     </Frame>
     <Frame caption="After selecting a network, choose its stablecoin.">
-        <img
+        <ThemeImage
             className="w-full h-auto"
             src="/images/web-app/home_select_network.webp"
+            darkSrc="/images/web-app/home_select_network-dark.webp"
             alt="UniFi stablecoin picker with Ethereum selected"
         />
     </Frame>
@@ -74,9 +73,10 @@ Select the UniFi logo from the expanded menu to return to Home. Expand **Wallet*
 **API** to reveal their related destinations without crowding the primary navigation.
 
 <Frame caption="The More menu groups wallet, payment, history, and API tools.">
-  <img
+  <ThemeImage
     className="w-full h-auto"
     src="/images/web-app/home_more.webp"
+    darkSrc="/images/web-app/home_more-dark.webp"
     alt="UniFi More menu with Wallet, Payment, Pay History, and API sections"
   />
 </Frame>
