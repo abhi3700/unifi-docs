@@ -66,14 +66,15 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
   <Step title="Authorize with UniFi">
     When the customer presses Pay, FliQ Market starts a payment with the selected pair, trusted order
     total, and configured merchant wallet. UniFi opens the hosted flow with the exact amount,
-    recipient, and selected pair.
+    recipient, and selected pair. In the self-custodial flow, the ellipsis next to Pay opens a
+    bottom sheet with the wallet steps and approval setting.
 
     <Frame caption="Authorize the payment in UniFi's hosted payment flow.">
       <ThemeImage
         style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/3_unifi_payment_gateway_mobile-light.webp"
         darkSrc="/images/payment-gateway/3_unifi_payment_gateway_mobile-dark.webp"
-        alt="UniFi hosted payment screen ready for the payer to confirm a USDT payment"
+        alt="FliQPay checkout for USDT on Sepolia with Pay and a payment details button"
       />
     </Frame>
   </Step>
@@ -126,12 +127,12 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     `UniFiReceiptLink` keeps the receipt reachable from the merchant experience. The UniFi receipt
     records the transfer, blockchain reference, and finality state.
 
-    <Frame caption="Retain the UniFi receipt and its confirmation progress.">
+    <Frame caption="Retain the UniFi receipt after finality.">
       <ThemeImage
         style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/7_pay_receipt_mobile-light.webp"
         darkSrc="/images/payment-gateway/7_pay_receipt_mobile-dark.webp"
-        alt="UniFi Pay receipt showing the transfer, blockchain reference and confirmation progress"
+        alt="UniFi Pay receipt showing a finalized USDT transfer and its blockchain reference"
       />
     </Frame>
   </Step>
