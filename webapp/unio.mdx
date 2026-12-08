@@ -70,15 +70,19 @@ Use Unio to sign in and pay in the UniFi web app, installed PWA, or native app.
 
 Open the wallet menu and choose **Switch wallet**. On the current Unio row, select **Switch account**.
 
-- Select **Add wallet** to create a wallet or import a file, private key, or recovery phrase.
+- Select **Add account** to create a wallet or import a file, private key, or recovery phrase.
   **Import from file** accepts a Unio recovery backup or an unencrypted EVM private key file up to
-  1 MB. When you create a wallet or import a file for an unsaved wallet, check the previewed address
-  and enter your current Unio wallet's password to protect the new wallet's separate vault. Pasting
-  a key or phrase asks you to set a password. Recovery phrases use `m/44'/60'/0'/0/0`. If you create
-  a wallet, save its recovery backup when prompted.
-- To switch, choose a saved address and verify that wallet's existing password. If an import matches
-  another wallet saved on this device, Unio opens the same verification step. UniFi opens Home with
-  the selected wallet. Your other wallets stay available in the list.
+  1 MB. Check the previewed address and verify your current wallet with enrolled biometrics or its
+  password. Unio uses that password to encrypt the new vault and switches to the new account after
+  sign-in. Recovery phrases use `m/44'/60'/0'/0/0`. When you create an account, save its recovery backup
+  when prompted, then select **Done** to open Home.
+- To switch to a saved account, choose its address and use your Unio password or biometrics. If the
+  account uses a different password, enter that previous password once so it can join the shared setup.
+  UniFi opens Home with that account. Your other accounts stay available in the list.
+  Importing an address already saved in Unio shows an error.
+
+Biometric unlock carries over when you add or switch accounts. Turning it off disables biometric
+unlock for all Unio accounts on this device.
 
 Each wallet is encrypted and stored locally in this browser profile or native app. Keep a recovery
 backup for every wallet. If Agentic Mode is running in the native app, stop it before switching.
