@@ -104,7 +104,7 @@ const result = await checkUniFiReceiptStatus(receiptId);
 
 if (result.state === "received") {
   switch (result.receipt.status) {
-    case "Processing":
+    case "Submitted":
       showMessage("Submitted. Waiting for on-chain confirmation.");
       break;
     case "Confirmed":
@@ -121,7 +121,7 @@ if (result.state === "received") {
 }
 ```
 
-Check once immediately after receipt detection. While the API returns `Processing` (**Submitted**)
+Check once immediately after receipt detection. While the API returns `Submitted`
 or `Confirmed`, wait 15 minutes before the next automatic check to conserve API credits. A
 user-triggered refresh may check immediately. Stop automatic checks after `Finalized`, `Failed`, or
 `Reorged`.
