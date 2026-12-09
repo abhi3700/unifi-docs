@@ -27,10 +27,9 @@ Do not parse human-readable error text into business logic. Branch on the HTTP s
 
 ## Receipt state
 
-The web app shows **Submitted → Confirmed → Finalized**. The API returns `Processing` for
-**Submitted**, while the receipt is waiting for onchain confirmation. `Confirmed` means the payment
-is in a block. `Finalized` means the block has reached finality. Handle `Failed` and `Reorged`
-explicitly.
+The API returns `Submitted` while the payment is waiting for onchain confirmation. `Confirmed` means
+the payment is in a block. `Finalized` means the block has reached finality. Handle `Failed` and
+`Reorged` explicitly. Existing history requests with `status=Processing` still match `Submitted` receipts.
 
 <Warning>
     The public payment endpoint does not accept a caller-supplied idempotency

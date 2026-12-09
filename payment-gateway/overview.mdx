@@ -88,8 +88,7 @@ flowchart LR
   <Step title="Track finality and fulfil">
     Store the detected receipt ID with the order, check its receipt status immediately, and refresh
     non-terminal states every 15 minutes or when the customer requests a manual check. Show
-    **Submitted → Confirmed → Finalized** and fulfil the order only after **Finalized**. The API
-    returns `Processing` for **Submitted**.
+    **Submitted → Confirmed → Finalized** and fulfil the order only after **Finalized**.
   </Step>
 </Steps>
 

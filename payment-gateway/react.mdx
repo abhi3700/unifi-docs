@@ -148,7 +148,7 @@ For composed integrations, pass `statusPollIntervalMs`, `autoCheckSecondsLeft`, 
 and `lastCheckedAt` from `useUniFiPayment` to render the automatic-check treatment shown above.
 
 After the status sheet finds the receipt ID and calls `onPaid`, use `checkUniFiReceiptStatus` to
-track finality. Show **Submitted** for `Processing` and **Confirmed** for `Confirmed`. Refresh
+track finality. Show **Submitted** while awaiting confirmation and **Confirmed** while awaiting finality. Refresh
 automatically no more than every 15 minutes and offer a manual refresh action. Confirm the order
 only after `Finalized`.
 
