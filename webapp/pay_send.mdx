@@ -65,35 +65,37 @@ need to fund a separate native-token approval from a connected wallet.
 
 ### Continue a MetaMask payment with Unio
 
-In a desktop browser or desktop PWA, open **Review payment** and choose **Approve & Pay**. If
-MetaMask needs gas for the approval, choose **Continue with Unio**. To stay with MetaMask, add
-the network's gas token to your wallet, then choose **Retry in MetaMask**.
+In a desktop browser or desktop PWA, open **Review payment** and choose **Approve & Pay**. UniFi
+checks whether your wallet's balance covers the estimated approval gas on the selected network.
+The approval prompt opens when the quote shows enough gas. If UniFi detects a shortfall, it
+offers **Continue with Unio**. The same option appears if MetaMask reports insufficient gas.
+If UniFi cannot get a quote, try again from the review. To stay with MetaMask after a shortfall,
+add the network's gas token to your wallet, then choose **Retry in MetaMask**.
 
 <Steps>
     <Step title="Set up or unlock Unio">
-        If Unio already holds the paying account, sign in and unlock it if prompted. If Unio
-        is new to this browser, create a wallet password. If Unio holds a different account,
-        back it up first, confirm **Replace local wallet**, then verify your existing Unio
-        password or create a new one.
+        If Unio already holds the paying account, select it and unlock the wallet if prompted.
+        If Unio is new to this browser, create a wallet password and optionally enable
+        biometric unlock before importing.
     </Step>
     <Step title="Import the account that started the payment">
-        If Unio asks for an import, use the selected MetaMask account's private key or recovery
-        phrase. Unio verifies that it matches the paying address before saving the account. It
-        replaces any previous local vault only after a successful match. See
+        Choose **Import this account into Unio wallet** if the paying address is missing.
+        Select **Import from file**, **Import private key**, or **Import recovery phrase**.
+        After verifying the paying address, Unio adds and activates the account. Other Unio
+        accounts stay available. See
         [MetaMask's private-key export guide](https://support.metamask.com/configure/accounts/how-to-export-an-accounts-private-key/).
     </Step>
-    <Step title="Confirm the saved payment">
-        Unio reopens **Review payment** with the saved payment details and approval setting.
-        Check the refreshed balance and fee, then confirm. For an eligible approval,
-        UniFi funds gas after verifying the signed approval. The approval cost is included in
-        the payment fee.
+    <Step title="Resume the saved payment">
+        UniFi returns to the same payment and refreshes the quote. After wallet verification,
+        it resumes the payment with the saved **Exact** or **Unlimited** approval setting and
+        opens the receipt after submission. For an eligible approval, UniFi funds gas after
+        verifying the signed approval. The approval cost is included in the payment fee.
     </Step>
 </Steps>
 
 <Warning>
-    Enter your recovery phrase or private key only in Unio's local import screen. Replacing a
-    local wallet removes its encrypted vault and biometric unlock data from this browser. Funds
-    stay at the original address, so keep a backup you can use to recover that wallet.
+    Enter your recovery phrase or private key only in Unio's local import screen. Use the
+    credentials for the address that started the payment.
 </Warning>
 
 ### Read approval events on a block explorer

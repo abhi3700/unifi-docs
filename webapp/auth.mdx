@@ -108,9 +108,26 @@ account at a time for sign-in and payments.
 If an address is missing, select **Connect another account** and approve access in MetaMask.
 Choose the address when the list refreshes.
 
+When MetaMask shares addresses, UniFi forgets saved entries that are missing from that list. If
+the missing address was waiting to reconnect, UniFi forgets that sign-in choice too. This updates
+the list in this browser. Your MetaMask wallet and UniFi account data stay intact. If MetaMask
+returns an empty list or an error, UniFi keeps the saved list and any pending reconnect.
+
 **Disconnect wallet** signs out the active MetaMask account in this browser. Your other accounts
-stay connected to UniFi. To use the signed-out account again, select **Reconnect** in the account
-list and confirm sign-in. You can manage the addresses shared with UniFi in MetaMask's
+stay connected. Choose **MetaMask** on the sign-in screen to reconnect the remembered address
+when MetaMask still shares it. If that address is missing, UniFi uses the first address from its
+previous account list that MetaMask still shares, skipping disconnected and removed addresses.
+
+If neither the remembered address nor a connected fallback is available, UniFi opens the MetaMask
+account picker. This can happen if MetaMask only shares new addresses, the site's permissions
+were reset, or the browser has no previous UniFi account list. Select an account and sign the
+challenge. UniFi creates a new session after verifying your signature. If you cancel or MetaMask
+shares no address, you stay signed out. You can also select **Reconnect** next to a signed-out
+address in the account switcher.
+
+**Remove wallet** signs out and hides that address from the wallet list in this browser, including
+after a reload. It keeps your MetaMask wallet and UniFi account data. You can manage the addresses
+shared with UniFi in MetaMask's
 [Permissions settings](https://support.metamask.com/more-web3/dapps/manage-dapp-permissions/).
 
 ## Session exit
