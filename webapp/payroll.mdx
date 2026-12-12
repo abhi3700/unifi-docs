@@ -1,0 +1,49 @@
+---
+title: "UniFi Payroll"
+description: "Manage global stablecoin payouts, recipient profiles, saved teams, and settlement reports."
+icon: "users"
+---
+
+Open **More → Payroll** to pay employees, vendors, contractors, or a custom group. Both custodial and self-custodial accounts can use the workspace.
+
+![UniFi Payroll workspace showing payout types, payment review, settlement reports and recipient profiles](/images/web-app/payroll-workspace.svg)
+
+## Create a payout
+
+1. In **Payouts**, select **Create first payout** for your first payout or **New payout** for your next one. Choose a type, such as **Pay vendors** for a supplier invoice.
+2. In **Payout details**, tap the pencil beside the payout name, edit it and choose **Save**. Tap **Purpose** and select a value to apply it. Employee payouts start with a pay period. Vendor and contractor payouts show the invoice reference first.
+3. Choose the network, add wallets or select **Use saved team**, and enter the stablecoin and amount for each recipient.
+4. Review the amounts and fees. Confirm with your authenticator or approve and sign with your connected wallet. Confirmation submits the payments immediately.
+
+| Payout type | Purpose options | Required reference |
+| --- | --- | --- |
+| Run payroll | Salary, bonus, reimbursement | Pay period |
+| Pay vendors | Invoice, settlement | Invoice reference |
+| Pay contractors | Service, milestone | Optional invoice and period |
+| Custom payout | General disbursement, reimbursement, other | Optional invoice and period |
+
+Choose **Add reference** to enter an invoice reference or tap the pencil to edit one. **Save** updates the summary. **Remove reference** clears an optional reference.
+
+Tap **Pay period** to open the calendar. Choose month-to-date, the previous month, the last seven days, or a custom range through today. Tap the month heading to jump to another month or year. **Apply** saves the dates and shows the number of days on the payout. To clear an optional period, choose **Reset**, then **Remove period**.
+
+## Track settlement
+
+The **Payouts** tab shows finalized amounts by stablecoin, the number of payouts, distinct wallets paid, and payouts still processing. Choose a submission month or search by payout name, recipient, wallet, or invoice. **Filters** narrows the list by type, pay period, and status.
+
+You can switch tabs or start a payout while history loads. Returning to Payroll in the same browser tab shows your last results while they refresh. If the refresh fails, select **Retry**.
+
+Open a payout for its individual payments, fees, and receipts. **Needs attention** flags a failed or reorged payment. A partially settled payout can already contribute to **Total paid**. **Mixed recipients** means the wallets in that payout have different categories in your directory.
+
+## Manage people and teams
+
+In **Recipients**, select **Add** to save a name and wallet. Choose Employee, Vendor, Contractor, Freelancer, or Other, and optionally set a preferred asset and network. Existing contacts are available here too. Search by name or wallet, or select a category to narrow the directory.
+
+Choose a category from the list. Under **Payment preferences**, choose a supported asset and network, or leave either at **No preference**. These defaults apply when you choose **Pay recipient**. Tap **Save recipient** to save the profile.
+
+When adding or editing a recipient, use **Paste** or scan the wallet’s QR code. **Clear** removes the current address from the form.
+
+Open a profile to edit its details, copy the wallet address, view payments to that address, or start a payout with **Pay recipient**. **Create team** saves a group of two or more contacts. Teams can mix categories. For example, an engineering team can include employees and contractors.
+
+## Export a report
+
+Select the download icon in **Payout history**, an individual payout, or the recipient directory. CSV opens in a spreadsheet, PDF uses your browser’s print dialog, and JSON includes the underlying records. The history export follows your filters. The directory export includes the full address book and its team memberships.

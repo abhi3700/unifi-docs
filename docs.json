@@ -51,6 +51,7 @@
           "webapp/deposit",
           "webapp/balance",
           "webapp/pay_send",
+          "webapp/payroll",
           "webapp/pay_receipt",
           "webapp/pay_request",
           "webapp/pay_history",

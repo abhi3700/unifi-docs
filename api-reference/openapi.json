@@ -2230,6 +2230,14 @@
             "description": "Maximum number of receipts to return."
           },
           {
+            "name": "payroll_only",
+            "in": "query",
+            "description": "Return business payouts and payroll receipts with a legacy pay-period memo.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "next_or_previous",
             "in": "query",
             "required": false,
@@ -3998,6 +4006,18 @@
               }
             },
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "Payout"
+            ],
+            "properties": {
+              "Payout": {
+                "$ref": "#/components/schemas/PayoutMetadata"
+              }
+            },
+            "additionalProperties": false
           }
         ]
       },
@@ -4857,6 +4877,9 @@
               "type": "string"
             },
             "description": "Batch memberships returned by the operation. The contacts-only list returns an empty array."
+          },
+          "profile": {
+            "$ref": "#/components/schemas/RecipientProfile"
           }
         }
       },
@@ -5019,6 +5042,9 @@
           "is_own_wallet": {
             "type": "boolean",
             "description": "Marks an external wallet the user owns. It must differ from the user's UniFi wallet."
+          },
+          "profile": {
+            "$ref": "#/components/schemas/RecipientProfile"
           }
         }
       },
@@ -5041,6 +5067,9 @@
           "is_own_wallet": {
             "type": "boolean",
             "description": "Marks an external wallet the user owns. It must differ from the user's UniFi wallet."
+          },
+          "profile": {
+            "$ref": "#/components/schemas/RecipientProfile"
           }
         }
       },
@@ -5329,6 +5358,87 @@
           },
           "data": {
             "$ref": "#/components/schemas/DeleteContactsImpact"
+          }
+        }
+      },
+      "PayoutMetadata": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "purpose"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Payroll",
+              "Vendor",
+              "Contractor",
+              "Custom"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "invoice": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Required for vendor payouts."
+          },
+          "period": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Start and end dates. Required for employee payroll."
+          }
+        }
+      },
+      "RecipientProfile": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "Employee",
+              "Vendor",
+              "Contractor",
+              "Freelancer",
+              "Other",
+              null
+            ],
+            "nullable": true
+          },
+          "preferred_asset": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "USDT",
+              "USDC",
+              "DAI",
+              null
+            ]
+          },
+          "preferred_network": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "Ethereum",
+              "Polygon",
+              "Sepolia",
+              null
+            ]
           }
         }
       }
