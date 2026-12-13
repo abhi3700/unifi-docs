@@ -516,6 +516,8 @@ a.doc-card:hover { border-color: var(--accent); }
 .api-picker-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding-top: 10px; border-top: 1px solid var(--line); }
 .api-picker-option { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px; border: 1px solid var(--picker-option-border, var(--line)); border-radius: 14px; background: var(--picker-option-background, var(--soft)); color: var(--text); font-size: .8125rem; font-weight: 600; }
 .api-picker-option img { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.api-picker-option-label { text-align: start; }
+:is(.api-picker-testnet, .unifi-testnet-label) { display: block; margin-top: 2px; color: var(--muted); font-size: max(.625rem, .75em); font-weight: 600; line-height: 1.1; }
 .api-picker-option[aria-pressed="true"], .api-picker-option:hover { border-color: var(--accent); background: var(--accent-soft); }
 .api-picker-option[aria-pressed="true"] { color: var(--accent); }
 .api-picker-option .api-picker-check { position: absolute; top: 2px; right: 4px; visibility: hidden; }

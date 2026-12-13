@@ -160,7 +160,13 @@
         const icon = element('img')
         icon.src = icons[option]
         icon.alt = ''
-        control.prepend(icon)
+        if (!coins && (option === 'Sepolia' || option === 'Anvil')) {
+          const copy = element('span', 'api-picker-option-label', text)
+          copy.append(element('small', 'unifi-testnet-label', 'Testnet'))
+          control.replaceChildren(icon, copy)
+        } else {
+          control.prepend(icon)
+        }
       }
       control.setAttribute('aria-pressed', String(isSelected(option)))
       group.append(control)
@@ -419,7 +425,10 @@
     }
     if (schema.enum || schema.type === 'boolean') {
       const options = schema.enum ? schema.enum.map(option => [option, String(option)]) : [[true, 'Yes'], [false, 'No']]
-      if (!required) options.unshift([undefined, 'Omit'])
+      if (!required) {
+        const walletUpdate = host.dataset.requestBodyToggle && name === 'is_own_wallet'
+        options.unshift([undefined, walletUpdate ? 'Unchanged' : 'Omit'])
+      }
       const icons = schema.enum ? paymentIcons.get(host)?.[name] : undefined
       return choices(options, value, write, label, { icons, coins: name === 'coin' })
     }
@@ -461,12 +470,13 @@
     if (schema.description) heading.append(fieldHelp(label, schema.description, host))
     field.append(heading)
     const toggleClass = host.dataset.requestBodyToggle
-    const booleanSwitch = toggleClass && schema.type === 'boolean'
-    if (booleanSwitch && required) {
+    if (toggleClass && schema.type === 'boolean' && (required || typeof schema.default === 'boolean')) {
       heading.classList.add(toggleClass + '-row')
       const initial = value ?? schema.default ?? false
-      heading.append(toggleSwitch(toggleClass, label, initial === true, write))
-      if (value === undefined) write(initial)
+      heading.append(toggleSwitch(toggleClass, label, initial === true, checked => {
+        write(!required && checked === schema.default ? undefined : checked)
+      }))
+      if (required && value === undefined) write(initial)
       return field
     }
     const content = element('div', 'request-fields-group')
@@ -475,7 +485,6 @@
     const scheduling = name === 'sched' || paymentCount !== undefined
     function initialValue() {
       if (paymentCount !== undefined) return Array.from({ length: paymentCount }, blankSchedule)
-      if (booleanSwitch) return schema.default ?? false
       return name === 'sched' ? blankSchedule() : blankValue(schema) ?? ''
     }
     if (optionalToggle) {
@@ -500,7 +509,7 @@
       error.setAttribute('aria-live', 'polite')
       field.append(error)
     }
-    const choice = schema.enum || (schema.type === 'boolean' && !booleanSwitch)
+    const choice = schema.enum || schema.type === 'boolean'
     function draw() {
       content.replaceChildren()
       if (optionalToggle && value == null) return
@@ -539,13 +548,9 @@
         value = next
         write(next, batchChange)
       }
-      if (booleanSwitch) {
-        content.append(toggleSwitch(toggleClass, label, value === true, writeValue))
-      } else {
-        content.append(paymentCount === undefined
-          ? renderValue(schema, value, writeValue, name, label, required, host, paymentIndex)
-          : renderBulkSchedules(schema.items, value, writeValue, host, paymentCount))
-      }
+      content.append(paymentCount === undefined
+        ? renderValue(schema, value, writeValue, name, label, required, host, paymentIndex)
+        : renderBulkSchedules(schema.items, value, writeValue, host, paymentCount))
       const input = inputId && content.querySelector('input')
       if (input) input.id = inputId
       if (schema.nullable && !required && !choice && !optionalToggle && !scheduling) {
