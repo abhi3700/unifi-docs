@@ -27,7 +27,13 @@ function initApiPicker(picker) {
       const icon = button.querySelector('img')
       if (icon) icons.append(icon.cloneNode())
     }
-    value.replaceChildren(icons, selected.map((option) => option.value).join(' · ') || placeholder)
+    const label = document.createElement('span')
+    label.textContent = selected.map((option) => option.value).join(' · ') || placeholder
+    if (selected.length === 1 && selected[0].name === 'chain') {
+      const testnet = selected[0].button.querySelector('.api-picker-testnet')
+      if (testnet) label.append(testnet.cloneNode(true))
+    }
+    value.replaceChildren(icons, label)
     error.hidden = true
     trigger.removeAttribute('aria-invalid')
     trigger.removeAttribute('aria-describedby')

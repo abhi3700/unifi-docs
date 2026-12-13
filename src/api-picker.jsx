@@ -45,7 +45,9 @@ export function ApiPicker({ parameters }) {
           <div className="api-picker-options">
             {choices.map((value) => <button type="button" className="api-picker-option" data-api-picker-option={value} key={value} aria-pressed="false">
               {icons.has(value) && <img src={`/images/api-picker/${value.toLowerCase()}.svg`} alt="" />}
-              {value}
+              <span className="api-picker-option-label">{value}
+                {name === 'chain' && value === 'Sepolia' && <small className="api-picker-testnet">Testnet</small>}
+              </span>
               <Icon name="check" size={12} className="api-picker-check" />
             </button>)}
             {!parameter.required && <button type="button" className="api-picker-option api-picker-any" data-api-picker-option="" aria-pressed="false">
