@@ -1,29 +1,31 @@
 ---
 title: "Home"
-description: "Start a payment, request, scan, or deposit and choose an asset-network pair."
+description: "Send or request a payment, scan a QR code, deposit funds or open Payroll."
 icon: "home"
 ---
 
-Home is the public entry point at `/app`. It introduces the payment wallet and keeps the most common
-actions above the network and stablecoin selectors.
+On [Home](https://payunifi.com/app), swipe the banner or select a dot to learn about gasless
+payments, open Payroll, pay with a link or [install UniFi](/webapp/install#install-unifi).
 
 <Frame caption="The signed-out UniFi home page and its primary actions.">
     <ThemeImage
         className="w-full h-auto"
         src="/images/web-app/home_signedout.webp"
         darkSrc="/images/web-app/home_signedout-dark.webp"
-        alt="UniFi home screen with Pay, Scan, Receive, and Deposit actions"
+        alt="UniFi Home with Pay, Scan, Receive, Deposit, FliQPay and Payroll"
     />
 </Frame>
 
 ## Quick actions
 
-| Action  | Opens                                                 |
-| ------- | ----------------------------------------------------- |
-| Pay     | Send stablecoin                                       |
-| Scan    | Scan an address, then continue to the payment page.   |
-| Receive | Create link to receive payment                        |
-| Deposit | Select asset & network -> View deposit wallet address |
+| Action | What you can do |
+| --- | --- |
+| Pay | Choose a stablecoin and network to send money. |
+| Scan | Scan a QR code to start a payment. |
+| Receive | Create a payment link or QR code. |
+| Deposit | Choose a stablecoin and network to see your deposit address. |
+| FliQPay | Paste a payment link shared by the recipient. |
+| [Payroll](/webapp/payroll) | Manage payouts and recipients. |
 
 Protected actions, including opening a payment link, require sign-in. Use email or Unio. Desktop
 web and PWA layouts also offer MetaMask. UniFi returns you to the requested page after you
@@ -34,6 +36,8 @@ web and PWA layouts also offer MetaMask. UniFi returns you to the requested page
 The **Networks** row starts from a network and asks for a stablecoin. The **Stablecoins** row starts
 from an asset and asks for a network. Both paths end at the same typed route, so the following screen
 receives an explicit `(coin, chain)` pair.
+
+If only one testnet is available, tap it directly. For two or more, open **Testnets** to choose one.
 
 <Columns cols={2}>
     <Frame caption="After selecting a stablecoin, choose its network.">
