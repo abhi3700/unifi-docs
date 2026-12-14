@@ -10,6 +10,7 @@
   const breakpoints = new Map()
   const integer = /^-?(0|[1-9]\d*)$/
   const labels = {
+    save_batch_payload: 'Include payment details',
     batch: 'Batch payments', batch_contact_ids: 'Batch contact IDs', batch_id: 'Batch ID',
     contact_id: 'Contact ID', contact_ids: 'Contact IDs', del_its_contacts: 'Delete contacts in this batch',
     est_fee: 'Estimated fee', id: 'Schedule ID', is_own_wallet: 'Own wallet', is_recurring: 'Recurring',
@@ -281,7 +282,8 @@
         summary.append(icon)
       }
       optional.append(summary)
-      const batchNameSlot = schema.required?.includes('save_batch') && schema.properties.batch_name
+      const batchOptions = ['batch_name', 'save_batch_payload'].filter(key => schema.properties[key])
+      const batchOptionsSlot = schema.required?.includes('save_batch') && schema.properties.batch_name
         ? element('div', 'request-fields-group') : null
       const schedulesSlot = schema.properties.scheds ? element('div', 'request-fields-group') : null
       function renderProperty(key, needed) {
@@ -290,9 +292,9 @@
           if (next === undefined) delete object[key]
           else object[key] = next
           if (key === 'coin') area.dataset.requestBodyCoin = next ?? ''
-          if (batchNameSlot && key === 'save_batch') {
-            if (next !== true) delete object.batch_name
-            drawBatchName()
+          if (batchOptionsSlot && key === 'save_batch') {
+            if (next !== true) for (const option of batchOptions) delete object[option]
+            drawBatchOptions()
           }
           if (schedulesSlot && batchChange) {
             if (Array.isArray(object.scheds)) {
@@ -306,17 +308,21 @@
           write(object, batchChange)
         }, needed, host, paymentIndex, paymentCount)
       }
-      function drawBatchName() {
-        batchNameSlot.replaceChildren()
-        if (object.save_batch === true) batchNameSlot.append(renderProperty('batch_name', false))
+      function drawBatchOptions() {
+        batchOptionsSlot.replaceChildren()
+        if (object.save_batch === true) batchOptionsSlot.append(...batchOptions.map(key => renderProperty(key, false)))
       }
       function drawSchedules() {
         schedulesSlot.replaceChildren(renderProperty('scheds', false))
       }
       let normalized = false
-      if (batchNameSlot && object.save_batch !== true && Object.hasOwn(object, 'batch_name')) {
-        delete object.batch_name
-        normalized = true
+      if (batchOptionsSlot && object.save_batch !== true) {
+        for (const key of batchOptions) {
+          if (Object.hasOwn(object, key)) {
+            delete object[key]
+            normalized = true
+          }
+        }
       }
       for (const key of ['sched', 'scheds']) {
         if (schema.properties[key] && object[key] === null) {
@@ -334,9 +340,11 @@
       if (normalized) write(object)
       const names = new Set([...(schema.required ?? []), ...Object.keys(schema.properties)])
       for (const key of names) {
-        if (batchNameSlot && key === 'batch_name') {
-          optional.append(batchNameSlot)
-          drawBatchName()
+        if (batchOptionsSlot && batchOptions.includes(key)) {
+          if (key === 'batch_name') {
+            optional.append(batchOptionsSlot)
+            drawBatchOptions()
+          }
           if (object[key] != null) optional.open = true
           continue
         }

@@ -2745,7 +2745,7 @@
         "operationId": "getContactBatches",
         "x-playground-id": 35,
         "summary": "List contact batches",
-        "description": "Returns a page of saved batches, newest first, with the full contact records for each batch. Contact records include all their batch memberships.",
+        "description": "Returns a page of saved batches, newest first, with the full contact records for each batch. Contact records include all their batch memberships. Batches saved with payment details also include payment_payload with the network and ordered payment items.",
         "tags": [
           "Contacts"
         ],
@@ -4373,6 +4373,11 @@
             "type": "boolean",
             "description": "Save the recipients as a reusable contact batch."
           },
+          "save_batch_payload": {
+            "type": "boolean",
+            "default": false,
+            "description": "With save_batch enabled, save or replace the network and ordered payment rows. Otherwise keep any previously saved details."
+          },
           "batch_name": {
             "type": "string",
             "description": "Optional name for the saved batch. Used only when save_batch is true."
@@ -4724,6 +4729,11 @@
             "type": "boolean",
             "description": "Save the recipients as a reusable contact batch."
           },
+          "save_batch_payload": {
+            "type": "boolean",
+            "default": false,
+            "description": "With save_batch enabled, save or replace the network and ordered payment rows. Otherwise keep any previously saved details."
+          },
           "batch_name": {
             "type": "string",
             "description": "Optional name for the saved batch. Used only when save_batch is true."
@@ -4983,6 +4993,9 @@
             "type": "integer",
             "format": "int64",
             "description": "Creation time in Unix microseconds."
+          },
+          "payment_payload": {
+            "$ref": "#/components/schemas/BulkPayItemRequest"
           },
           "contacts": {
             "type": "array",
