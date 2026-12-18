@@ -4258,7 +4258,12 @@
           "end_ts_us": {
             "type": "integer",
             "format": "int64",
-            "description": "Confirmation or pre-submission failure time in microseconds, or zero while awaiting confirmation."
+            "description": "Confirmation or failure time in Unix microseconds, or zero while awaiting confirmation. Finalized receipts use the transaction block time."
+          },
+          "finalized_at_us": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Time UniFi recorded finality, in Unix microseconds. Omitted when unavailable."
           }
         }
       },
