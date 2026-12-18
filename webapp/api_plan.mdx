@@ -4,8 +4,8 @@ description: "Compare API credits, request rates, operational features, and bill
 icon: "box"
 ---
 
-API Plans has a public catalog at `/app/api/plan/public` and an authenticated purchase flow under
-`/app/api/plan`.
+Browse the public catalog at `/app/pricing/public` or sign in to view plans and subscribe at
+`/app/pricing`. Existing links under `/app/api/plan` redirect to the corresponding Pricing page.
 
 <Frame caption="The public UniFi API plan catalog.">
   <ThemeImage className="w-full h-auto" src="/images/web-app/api-plans-public.webp" darkSrc="/images/web-app/api-plans-public-dark.webp" alt="UniFi API Plans with annual billing selected and five plan tiers" />
@@ -13,8 +13,9 @@ API Plans has a public catalog at `/app/api/plan/public` and an authenticated pu
 
 ## Compare plans
 
-The catalog exposes Monthly and Annual billing; Annual displays a 25% saving. Expand one tier at a
-time or enable **Compare** to show every feature group.
+The catalog opens the Free tier by default. The **Monthly** and **Annual** options stay visible
+while you scroll. Annual billing saves 25%. Expand one tier at a time or enable **Compare** to
+show every feature group.
 
 | Tier | Included API credits | Request rate |
 | --- | ---: | ---: |

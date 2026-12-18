@@ -1,10 +1,10 @@
 ---
-title: "API Key, Quota"
+title: "API Keys and Pricing"
 description: "Manage API credentials and inspect the active plan's credits and request quota."
 icon: "key"
 ---
 
-The protected API page has two tabs: **Keys** and **Quota**.
+The protected API page has two tabs: **Keys** and **Pricing**.
 
 ## Keys
 
@@ -28,16 +28,14 @@ it in screenshots and support messages, or expect UniFi support to recover it la
 API key creation and deletion use the signed-in session and do not require an additional
 authenticator OTP. The current Free plan also displays its key-count limit in the Keys view.
 
-## Quota
+<a id="quota"></a>
 
-Quota shows:
+## Pricing
 
-- the current plan and active state;
-- consumed and available API credits;
-- image-credit usage where applicable;
-- the current billing cycle;
-- the next renewal time;
-- an Upgrade link to API Plans.
+Pricing shows the current plan and renewal date, plus usage for API credits, image credits,
+scheduled payments, and bulk payouts. The ring shows the highest percentage used among resources
+with a fixed limit. Each resource card shows its own usage. **Refresh usage** reloads the current
+billing cycle, and **Upgrade** opens the plan catalog.
 
 The page distinguishes API access management from payment authentication: an API key authorizes an
 integration, while the web JWT authorizes the signed-in user session.

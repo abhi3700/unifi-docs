@@ -105,7 +105,7 @@
         "operationId": "getApiAccount",
         "x-playground-id": 38,
         "summary": "Get API credits and key summaries",
-        "description": "Returns the API plan, remaining credits, and key summaries for the account that owns the bearer API key. Each call costs one API credit. Check `data.metadata.credits` periodically or before a batch and alert your agents when the balance falls below your threshold so they can pause or defer work.",
+        "description": "Returns the API plan, remaining credits, payment usage, and key summaries for the account that owns the bearer API key. Each call costs one API credit. Check `data.metadata.credits` periodically or before a batch and alert your agents when the balance falls below your threshold so they can pause or defer work.",
         "tags": [
           "API Account"
         ],
@@ -122,7 +122,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The API plan, credit balance after the charge, and key names and creation times.",
+            "description": "The API plan, credit balance after the charge, payment counts for the current billing period, and key names and creation times.",
             "content": {
               "application/json": {
                 "schema": {
@@ -136,6 +136,8 @@
                       "duration": "Month",
                       "credits": 49,
                       "img_credits": 3,
+                      "bulk_payouts_used": 1,
+                      "scheduled_payments_used": 2,
                       "expiry_at": 1795996800
                     },
                     "keys": [
@@ -832,6 +834,9 @@
           },
           {
             "$ref": "#/components/parameters/Coin"
+          },
+          {
+            "$ref": "#/components/parameters/FetchScheduledUsage"
           }
         ],
         "responses": {
@@ -895,6 +900,9 @@
           },
           {
             "$ref": "#/components/parameters/FetchContacts"
+          },
+          {
+            "$ref": "#/components/parameters/FetchScheduledUsage"
           }
         ],
         "requestBody": {
@@ -1150,6 +1158,9 @@
           },
           {
             "$ref": "#/components/parameters/Coin"
+          },
+          {
+            "$ref": "#/components/parameters/FetchScheduledUsage"
           }
         ],
         "responses": {
@@ -1215,6 +1226,9 @@
           },
           {
             "$ref": "#/components/parameters/FetchContacts"
+          },
+          {
+            "$ref": "#/components/parameters/FetchScheduledUsage"
           }
         ],
         "requestBody": {
@@ -3036,6 +3050,16 @@
         },
         "description": "When true, include the first saved-recipient page for the selected chain protocol."
       },
+      "FetchScheduledUsage": {
+        "name": "fetch_scheduled_usage",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "boolean",
+          "default": false
+        },
+        "description": "When true, include the scheduling and bulk payout limits for a wallet billed to its own plan."
+      },
       "CreateSession": {
         "name": "create_session",
         "in": "path",
@@ -3453,6 +3477,18 @@
             "type": "integer",
             "format": "int64"
           },
+          "bulk_payouts_used": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Bulk payouts used during the current billing period."
+          },
+          "scheduled_payments_used": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Scheduled payments used during the current billing period."
+          },
           "expiry_at": {
             "type": "integer",
             "format": "int64",
@@ -3855,6 +3891,45 @@
           },
           "data": {
             "$ref": "#/components/schemas/PreflightValues"
+          },
+          "scheduling": {
+            "$ref": "#/components/schemas/SchedulingEligibility"
+          }
+        }
+      },
+      "SchedulingEligibility": {
+        "type": "object",
+        "description": "Included when fetch_scheduled_usage is true and the wallet is billed to its own plan. A single recipient uses one scheduled payment. A batch also needs a bulk payout slot and must fit the recipient cap. Scheduling checks current usage again when saved.",
+        "properties": {
+          "scheduled_payments": {
+            "$ref": "#/components/schemas/SchedulingQuota"
+          },
+          "bulk_payouts": {
+            "$ref": "#/components/schemas/SchedulingQuota"
+          },
+          "max_batch_recipients": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Largest batch allowed by the current plan. Null means the plan has no recipient cap."
+          }
+        }
+      },
+      "SchedulingQuota": {
+        "type": "object",
+        "nullable": true,
+        "description": "Usage for the current billing period. Null means the plan has no cap for this feature.",
+        "required": [
+          "limit",
+          "remaining"
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
@@ -3957,6 +4032,9 @@
           },
           "data": {
             "$ref": "#/components/schemas/BulkPreOcpValues"
+          },
+          "scheduling": {
+            "$ref": "#/components/schemas/SchedulingEligibility"
           }
         }
       },
@@ -4561,6 +4639,9 @@
           },
           "data": {
             "$ref": "#/components/schemas/PrePayNcwParams"
+          },
+          "scheduling": {
+            "$ref": "#/components/schemas/SchedulingEligibility"
           }
         }
       },
