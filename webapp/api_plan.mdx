@@ -25,6 +25,14 @@ show every feature group.
 | Scale | 50M | 30 requests/s |
 | Enterprise | Custom | Custom |
 
+All keys on your account and the API Playground share these limits. Each rate applies over a
+rolling second. Free through Scale also allow the same number of requests in progress at once.
+For example, Starter allows up to 10 starts per second and 10 active requests.
+
+If either limit is reached, UniFi returns `429 Too Many Requests` without spending credits.
+Wait at least as long as the `Retry-After` header indicates, in seconds. If requests are still
+in progress, let them finish before retrying.
+
 Higher tiers include increasing bulk-payout, scheduled-payment, SLA, analytics, webhook, and
 relayer allowances. Growth is marked Recommended. Enterprise uses a
 **Talk to Us** action instead of self-service purchase.
