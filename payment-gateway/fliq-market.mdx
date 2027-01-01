@@ -8,6 +8,9 @@ icon: "cart-shopping"
 UniFi beside card and UPI options. UniFi payments are live; the other methods are deliberately
 demo-only. Use Sepolia when exercising the public example.
 
+FliQ Market follows your device theme. Use the sun or moon button in the header to switch
+themes and save your preference in this browser.
+
 <CardGroup cols={2}>
   <Card title="Open the live demo" icon="arrow-up-right-from-square" href="https://fliqm.pages.dev/">
     Run the checkout flow in the deployed FliQ Market application.
@@ -23,15 +26,19 @@ The landing page uses FliQ Market to show the full reference flow—from browsin
 receipt finality and order fulfillment. The merchant keeps ownership of the checkout and order,
 while the widget supplies the reusable UniFi payment, status, and receipt experience.
 
+The screenshots show a demo payment of 1.40 USDT on Ethereum.
+The FliQ Market order and UniFi receipt ID are examples.
+
 <Steps>
   <Step title="Browse FliQ Market">
     Start with a product and continue into the merchant checkout. Product details, pricing, delivery
     estimates, and cart behavior remain application-owned.
 
     <Frame caption="Start with a product in the FliQ Market storefront.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/0_home_mobile.webp"
+        darkSrc="/images/payment-gateway/0_home_mobile-dark.webp"
         alt="FliQ Market mobile storefront showing products with prices, delivery estimates, and Buy actions"
       />
     </Frame>
@@ -42,10 +49,11 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     quantity, tax, the trusted order total, the primary Pay button, and completion UI.
 
     <Frame caption="Choose UniFi beside familiar payment methods without leaving the merchant checkout.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/1_checkout_mobile.webp"
-        alt="FliQ Market mobile checkout with UniFi selected beside card and UPI payment methods"
+        darkSrc="/images/payment-gateway/1_checkout_mobile-dark.webp"
+        alt="FliQ Market checkout for $1.40 with USDT on Ethereum selected in UniFi"
       />
     </Frame>
   </Step>
@@ -55,10 +63,11 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     Confirming the sheet returns the exact pair to the host checkout.
 
     <Frame caption="Keep asset and network selection inside the merchant checkout.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/2_unifi_pay_select_asset_network_mobile.webp"
-        alt="FliQ Market asset and network picker for USDT, USDC, DAI, Ethereum, Polygon and Sepolia"
+        darkSrc="/images/payment-gateway/2_unifi_pay_select_asset_network_mobile-dark.webp"
+        alt="FliQ Market asset and network picker with USDT and Ethereum selected"
       />
     </Frame>
   </Step>
@@ -74,7 +83,7 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
         style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/3_unifi_payment_gateway_mobile-light.webp"
         darkSrc="/images/payment-gateway/3_unifi_payment_gateway_mobile-dark.webp"
-        alt="FliQPay checkout for USDT on Sepolia with Pay and a payment details button"
+        alt="FliQPay checkout for 1.40 USDT on Ethereum showing the estimated fee and total spend"
       />
     </Frame>
   </Step>
@@ -101,9 +110,10 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     `/api/unifi` route, so the API key never enters the browser.
 
     <Frame caption="Show the automatic countdown while keeping the pay link and immediate refresh available.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/5_wait_for_payment_mobile.webp"
+        darkSrc="/images/payment-gateway/5_wait_for_payment_mobile-dark.webp"
         alt="FliQ Market waiting for UniFi payment confirmation with an automatic status countdown, refresh control, and pay link"
       />
     </Frame>
@@ -115,9 +125,10 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     **Confirmed** stages.
 
     <Frame caption="Show the confirmed on-chain payment while the order waits for finality.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/6_payment_finalizing_mobile.webp"
+        darkSrc="/images/payment-gateway/6_payment_finalizing_mobile-dark.webp"
         alt="FliQ Market order confirmation in progress with on-chain confirmation and finality status"
       />
     </Frame>
@@ -132,7 +143,7 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
         style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/7_pay_receipt_mobile-light.webp"
         darkSrc="/images/payment-gateway/7_pay_receipt_mobile-dark.webp"
-        alt="UniFi Pay receipt showing a finalized USDT transfer and its blockchain reference"
+        alt="Demo UniFi receipt for 1.40 USDT on Ethereum showing finality and the transaction hash"
       />
     </Frame>
   </Step>
@@ -142,9 +153,10 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     and delivery timeline. Pending UniFi orders resume receipt checks when the Orders page opens.
 
     <Frame caption="Carry payment state into the merchant order and delivery timeline.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/8_track_order_mobile.webp"
+        darkSrc="/images/payment-gateway/8_track_order_mobile-dark.webp"
         alt="FliQ Market orders page showing payment finality and shipment tracking"
       />
     </Frame>
@@ -155,9 +167,10 @@ while the widget supplies the reusable UniFi payment, status, and receipt experi
     after five minutes, marks it dispatched with an estimated delivery date.
 
     <Frame caption="Move the finalized payment into fulfillment.">
-      <img
-        style={{ display: "block", width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
+      <ThemeImage
+        style={{ width: "min(420px, 100%)", height: "auto", margin: "0 auto" }}
         src="/images/payment-gateway/9_payment_finalized_order_dispatched_mobile.webp"
+        darkSrc="/images/payment-gateway/9_payment_finalized_order_dispatched_mobile-dark.webp"
         alt="FliQ Market order marked dispatched after the UniFi payment finalized"
       />
     </Frame>
